@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  backend_prod:
+    image: quill-ai-backend:latest
+    build:
+      context: ./quill-ai-backend
+      dockerfile: Dockerfile
+    container_name: quill_backend_prod
+    ports:
+      - "80:4000"
+    environment:
+      - PORT=4000
+      - NODE_ENV=production
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    restart: on-failure
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
